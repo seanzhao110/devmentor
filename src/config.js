@@ -165,5 +165,14 @@ export function normalizeConfig(raw, warn = () => {}) {
     report('observeFirstSession 已废弃：观察期改为显式 /devmentor observe，本字段不再生效')
   }
 
+  // Registered but not wired yet. Warn only when the value was actually changed
+  // away from its default, so the shipped patch stays quiet.
+  const UNWIRED = { locale: 'auto', selfCheckInject: 'turn', teachingAutoRetro: true }
+  for (const [key, fallback] of Object.entries(UNWIRED)) {
+    if (source[key] === undefined) continue
+    if (JSON.stringify(source[key]) === JSON.stringify(fallback)) continue
+    report(`${key} 已登记但当前版本未接入实现；改成非默认值也不会生效`)
+  }
+
   return { config, warnings }
 }

@@ -231,7 +231,7 @@ devmentor/
 │   ├── changes.js               # workspace/changes 追踪
 │   ├── records.js               # 本地学习记录与脱敏
 │   ├── commands.js              # /devmentor
-│   └── tools/                   # 7 个模型工具
+│   └── tools/                   # 8 个模型工具
 ├── assets/protocol/             # 协议逐字 pin 副本
 ├── assets/references/           # 方案 / 回执 / 验证模板
 ├── locale/{en,zh}.json
@@ -271,6 +271,7 @@ node --test test
 
 ## 已知限制
 
+- **L1/L2 报备只放行文件改动，不放行 shell 变更**：shell 绑不了路径，所以“改两个文档”的报备不该顺带解锁删除、安装、部署这类命令。
 - **shell 是启发式**：绕过清单见 `docs/TEST-REPORT.md`；被绕过的命令插件看不到。
 - **shell 没有路径级校验**：只能判断“要不要授权”，不能判断它写哪个文件。
 - **路径按“登记时的写法”匹配**：方案写相对路径、调用用绝对路径会被判超范围（等价规则待补）。

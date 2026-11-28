@@ -16,8 +16,7 @@ import { optionalString, optionalStringArray, requireAgentId, requireString, tex
 const LEVELS = ['L0', 'L1', 'L2', 'L3', 'L4', 'L5']
 
 const DESCRIPTION = '登记任务分级与方案（工程协作协议 §2/§3）。任何会改动仓库或运行环境的任务，开始前先调用本工具；'
-  + '登记后 L3 及以上进入「等待授权」，只有用户在同一条消息里同时给出「方案通过/批准」与「可以写代码/开始实现」才会解锁写入'
-  + '（若管理员开启 buttonAuthorizes，则卡片上的“批准”也构成授权）。'
+  + '登记后 L3 及以上进入「等待授权」：用户在同一条消息里同时给出「方案通过/批准」与「可以写代码/开始实现」，或直接在方案审批卡上点「批准」。'
   + 'L1/L2 只报备，但仍会限定可改动文件；L0 不建立方案。改方案即失效旧授权.'
 
 const PARAMETERS = {

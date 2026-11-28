@@ -33,7 +33,8 @@ const SUSPICIOUS = [
 
 const WRITE = [
   { name: 'redirect', re: /(?:^|[^0-9&])>{1,2}(?!&)/u },
-  { name: 'set-content', re: /\b(?:set-content|add-content|out-file|clear-content|set-item|new-item|rename-item|copy-item|move-item|remove-item)\b/iu },
+  { name: 'write-cmdlet', re: /\b(?:set-content|add-content|out-file|clear-content)\b/iu },
+  { name: 'item-cmdlet', re: /\b(?:set-item|new-item|rename-item|copy-item|move-item|remove-item)\b/iu },
   { name: 'item-property', re: /\b(?:set-itemproperty|new-itemproperty|remove-itemproperty)\b/iu },
   { name: 'posix-write', re: /(?:^|[\s;|&])(?:rm|del|erase|rmdir|rd|mkdir|touch|mv|cp|chmod|chown|tee|ln|truncate)\s/iu },
   { name: 'sed-in-place', re: /\bsed\s+[^\n]*-i\b/iu },

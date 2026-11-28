@@ -76,6 +76,35 @@ test('the worst segment decides a compound command', () => {
   assert.equal(classifyShell('Get-Content a.log | cmd /c more').kind, 'unknown')
 })
 
+test('item cmdlets report an accurate rule name', () => {
+  assert.equal(classifyShell('Remove-Item -Recurse .dist').rule, 'item-cmdlet')
+  assert.equal(classifyShell('Copy-Item a b').rule, 'item-cmdlet')
+  assert.equal(classifyShell('Set-Content a "x"').rule, 'write-cmdlet')
+})
+
+test('an L1/L2 notice does not unlock shell mutations', () => {
+  const store = createStateStore()
+  store.recordPlan('a', { ...plan, level: 'L2' })
+  const decision = decide(exec('Remove-Item -Recurse .dist'), policy(store))
+  assert.equal(decision.kind, 'deny')
+  assert.equal(decision.code, 'DEVMENTOR_SHELL_REQUIRES_AUTHORIZATION')
+  assert.match(decision.reason, /无法绑定文件路径/u)
+})
+
+test('an L1/L2 notice still allows read-only shell commands', () => {
+  const store = createStateStore()
+  store.recordPlan('a', { ...plan, level: 'L2' })
+  assert.equal(decide(exec('Get-Content app.log'), policy(store)).kind, 'allow')
+  assert.equal(decide(exec('node --test test'), policy(store)).kind, 'allow')
+})
+
+test('the shell tightening must not affect file writes in the same phase', () => {
+  const store = createStateStore()
+  store.recordPlan('a', { ...plan, level: 'L2' })
+  const write = decide({ name: 'write', arguments: { file_path: 'src/a.js' }, agent: { id: 'a' } }, policy(store))
+  assert.equal(write.kind, 'allow')
+})
+
 test('the shell policy defaults to deny-uncovered and honours a session override', () => {
   assert.equal(resolveShellPolicy({ shellPolicy: 'deny-undecided' }, 'nobody'), 'deny-uncovered')
   assert.equal(setSessionShellPolicy('policy-a', 'off'), true)

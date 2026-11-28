@@ -12,7 +12,7 @@ import { optionalString, requireAgentId, requireString, textOutput } from './com
 
 const DESCRIPTION = '登记环境变更单（协议 §8，适用 L4/L5）。字段：目标、命令、影响范围、耗时、回滚命令、回滚后验证。'
   + 'L4/L5 没有变更单时，文件写入与 shell 变更会被拒绝。'
-  + '登记后会弹出确认卡：默认只是记录“用户已确认”，L5 仍需文本二次确认；开启 buttonAuthorizes 时卡片确认即生效。'
+  + '登记后会弹出确认卡：默认（buttonAuthorizes: true）下确认即生效，L5 也一并确认；设为 false 时只是记录“用户已确认”，L5 仍需文本二次确认。'
 
 const PARAMETERS = {
   type: 'object',

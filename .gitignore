@@ -1,0 +1,11 @@
+# dependencies
+node_modules/
+
+# local state and logs
+*.log
+.DS_Store
+.dsh/
+.devmentor-probe/
+
+# personal learning records (live outside the repo by design; ignore if linked in)
+records.jsonl

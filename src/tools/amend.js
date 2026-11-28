@@ -5,16 +5,16 @@
  * redo the whole plan, the model calls this tool: the card lists exactly the
  * extra files, and the answer decides what happens next.
  *
- * With `buttonAuthorizes: false` (the default) an approved amendment is only
- * queued: protocol §4 still needs the text authorization, and the next one merges
- * the queued files into the scope.
+ * With `buttonAuthorizes: true` (the default) an approved amendment takes
+ * effect immediately. Setting it to false turns the approval into a queued
+ * confirmation that still needs the text authorization.
  */
 
 import { optionalString, optionalStringArray, requireAgentId, textOutput } from './common.js'
 import { normalizePath } from '../paths.js'
 
 const DESCRIPTION = '请求把范围外的文件追加到本次授权。只允许在已授权状态下使用；会弹出确认卡列出要追加的文件。'
-  + '默认情况下用户的批准只是“同意追加”，仍需一条含双条件的文本授权才会真正进入范围；开启 buttonAuthorizes 时立即生效。'
+  + '默认（buttonAuthorizes: true）下用户点「追加」即生效；设为 false 时批准只算“同意追加”，仍需一条含双条件的文本授权才会进入范围。'
 
 const PARAMETERS = {
   type: 'object',

@@ -117,7 +117,14 @@ function decideForShell({ agentId, command, mode, name, policy }) {
       `${name} 命令被判为 ${label}（规则 ${classification.rule}）：方案已登记，等待用户在同一条消息里给出双条件授权`,
     )
   }
-  if (phase !== 'authorized' && phase !== 'notified') {
+  if (phase === 'notified') {
+    return deny(
+      'DEVMENTOR_SHELL_REQUIRES_AUTHORIZATION',
+      `${name} 命令被判为 ${label}（规则 ${classification.rule}）：${level ?? 'L1/L2'} 只是报备，不能解锁 shell 变更`
+        + '——shell 无法绑定文件路径。请把它升级为 L3 方案并取得授权',
+    )
+  }
+  if (phase !== 'authorized') {
     return deny('DEVMENTOR_NO_STATE', `会话状态 ${phase} 不允许执行 ${label} 的 shell 命令`)
   }
 

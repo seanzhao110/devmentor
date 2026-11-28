@@ -25,9 +25,9 @@ test('an invalid enum falls back and records one warning', () => {
 })
 
 test('string booleans are accepted', () => {
-  const { config, warnings } = normalizeConfig({ dualConfirm: 'true', teachingAutoRetro: 'false' })
+  const { config, warnings } = normalizeConfig({ dualConfirm: 'true', cardsEnabled: 'false' })
   assert.equal(config.dualConfirm, true)
-  assert.equal(config.teachingAutoRetro, false)
+  assert.equal(config.cardsEnabled, false)
   assert.deepEqual(warnings, [])
 })
 
@@ -79,6 +79,15 @@ test('unknown keys are reported once and ignored', () => {
   const { config, warnings } = normalizeConfig({ unknownField: 1, teachIntensity: 'deep' })
   assert.equal(warnings.length, 2)
   assert.equal(config.teachingIntensity, 'standard')
+})
+
+test('an unwired field warns only when it is changed away from its default', () => {
+  const quiet = normalizeConfig({ locale: 'auto', selfCheckInject: 'turn', teachingAutoRetro: true })
+  assert.equal(quiet.warnings.filter((warning) => warning.includes('未接入实现')).length, 0)
+
+  const changed = normalizeConfig({ locale: 'zh', selfCheckInject: 'step', teachingAutoRetro: false })
+  const warnings = changed.warnings.filter((warning) => warning.includes('未接入实现'))
+  assert.equal(warnings.length, 3)
 })
 
 test('teaching policy overrides one scope only', () => {
