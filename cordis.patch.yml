@@ -1,0 +1,46 @@
+# DevMentor bundle layer.
+#
+# One Host-plane row. The host plane is deliberate: the skill registry stays on
+# the host plane in the Web profile, so a host-scope skill registration reaches
+# every agent preset and every session, and a host-scope tool guard is inherited
+# by every agent scope.
+- insert:
+    - id: devmentor
+      name: devmentor
+      config:
+        # Absolute path to the canonical protocol file. Empty = bundled pin copy.
+        protocolPath: ''
+        # auto | en | zh
+        locale: auto
+        # plan | report | off  (plan = deny write/edit without authorization)
+        enforceMode: plan
+        # DEPRECATED: the observation window is now explicit (/devmentor observe).
+        # Setting this to true only logs a deprecation warning and changes nothing.
+        observeFirstSession: false
+        # deny | allow — behaviour when the guard itself throws.
+        onGuardError: deny
+        # off | deny-uncovered | deny-all
+        # deny-uncovered: read-only commands pass, anything that may change state
+        # needs the same authorization as a file write. Heuristic — see
+        # docs/TEST-REPORT.md for the known bypasses.
+        shellPolicy: deny-uncovered
+        ticketLevels: [L4, L5]
+        # off | light | standard | deep
+        teachingIntensity: standard
+        teachingAutoRetro: true
+        teachingMaxOutputLines: 12
+        # off | turn | step  (reserved for phase 3)
+        selfCheckInject: turn
+        recordsEnabled: false
+        recordsDir: ''
+        # Extra structured confirmation on top of strict text dual consent.
+        dualConfirm: false
+        # Native approval cards: plan approval, ticket confirmation, scope amendment.
+        cardsEnabled: true
+        # How long a card waits before the tool continues; the card stays answerable.
+        cardTimeoutMs: 300000
+        # true = a card approval authorizes by itself (protocol §4 accepts the
+        # Approve button as a valid authorization, provided the card lists the
+        # files). false = the card only records a confirmation and the two
+        # phrases in one message are still required.
+        buttonAuthorizes: true

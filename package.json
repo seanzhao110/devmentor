@@ -1,0 +1,32 @@
+{
+  "name": "devmentor",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Engineering collaboration protocol, authorization gate and technical mentoring for DeepSeek Harness agents",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "src",
+    "assets",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "cordis.patch.yml"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "test": "node --test test"
+  },
+  "license": "MIT"
+}
