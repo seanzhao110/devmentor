@@ -112,3 +112,49 @@ test('askTimed receives request, callId and timeout as three positional argument
   assert.equal(calls[0][0].agent.id, 'a')
   assert.equal(Array.isArray(calls[0][0].questions), true)
 })
+
+/**
+ * Every card is asked through a timed wait, so any question carrying
+ * `intent: 'approval'` is rejected by the host before it can render
+ * ("requires a blocking request without wait"). These two assertions are the
+ * regression guard for that bug: only the plan card may carry an intent.
+ */
+function spyQuestions() {
+  const requests = []
+  return {
+    requests,
+    userQuestions: {
+      askTimed: async (request) => {
+        requests.push(request)
+        return { answers: [{ id: request.questions[0].id, selected: ['批准'] }] }
+      },
+    },
+  }
+}
+
+test('the plan card keeps its plan-review intent', async () => {
+  const spy = spyQuestions()
+  const cards = createCards({ config: { cardsEnabled: true }, logger: undefined, userQuestions: spy.userQuestions })
+  await cards.askPlanApproval({ id: 'a' }, { callId: 'c' }, {
+    level: 'L3', summary: 'x', files: [], verification: [], risks: [],
+  })
+  assert.equal(spy.requests[0].questions[0].intent?.kind, 'plan-review')
+})
+
+test('the ticket card must not carry an approval intent', async () => {
+  const spy = spyQuestions()
+  const cards = createCards({ config: { cardsEnabled: true }, logger: undefined, userQuestions: spy.userQuestions })
+  await cards.askTicketConfirmation({ id: 'a' }, { callId: 'c' }, {
+    id: 'T1', level: 'L4', target: 'svc', command: 'restart', impact: '30s', rollback: 'start',
+  })
+  assert.equal(spy.requests[0].questions[0].intent, undefined)
+  assert.equal(spy.requests[0].questions[0].options.length, 2)
+})
+
+test('the amendment card must not carry an approval intent', async () => {
+  const spy = spyQuestions()
+  const cards = createCards({ config: { cardsEnabled: true }, logger: undefined, userQuestions: spy.userQuestions })
+  await cards.askAmendment({ id: 'a' }, { callId: 'c' }, ['x.js'], '需要改')
+  assert.equal(spy.requests[0].questions[0].intent, undefined)
+  assert.equal(spy.requests[0].questions[0].options.length, 2)
+})

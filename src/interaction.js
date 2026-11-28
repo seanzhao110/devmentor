@@ -129,6 +129,9 @@ export function createCards(deps) {
     },
 
     askTicketConfirmation(agent, exec, ticket) {
+      // No `intent` here: an `approval` intent requires a blocking request
+      // without `wait`, and every card here is a timed wait. A plain option
+      // question renders the same buttons and keeps the timeout.
       return ask(agent, exec, {
         id: 'devmentor-ticket-confirm',
         header: '变更确认',
@@ -138,11 +141,11 @@ export function createCards(deps) {
           { label: DEFAULT_APPROVE, description: '按变更单执行' },
           { label: DEFAULT_REJECT, description: '暂不执行' },
         ],
-        intent: { kind: 'approval', approve: DEFAULT_APPROVE, reject: DEFAULT_REJECT },
       }, { approve: DEFAULT_APPROVE, reject: DEFAULT_REJECT })
     },
 
     askAmendment(agent, exec, files, reason) {
+      // Same reason as the ticket card: plain options, no `approval` intent.
       return ask(agent, exec, {
         id: 'devmentor-amend-scope',
         header: '范围追加',
@@ -152,7 +155,6 @@ export function createCards(deps) {
           { label: '追加', description: '把文件加入本次授权范围' },
           { label: DEFAULT_REJECT, description: '维持原范围' },
         ],
-        intent: { kind: 'approval', approve: '追加', reject: DEFAULT_REJECT },
       }, { approve: '追加', reject: DEFAULT_REJECT })
     },
   }
